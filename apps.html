@@ -153,6 +153,15 @@
         .div_top_menu li .dropdown li a:hover {
             background-color: rgba(255, 255, 255, 0.2);
         }
+        @media (max-width: 600px) {
+            .div_top { flex-direction: column; gap: 10px; margin: 20px 0 40px 0; padding: 12px 8px; }
+            .div_top_brand { padding-left: 0; gap: 10px; font-size: 18px; }
+            .div_top_logo { position: static; transform: none; width: 45px; height: 60px; }
+            .div_top_menu { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .div_top_menu li { font-size: 14px; }
+            .div_top_menu li a { padding: 6px 8px; }
+            .div_top_menu li .dropdown li { font-size: 14px; }
+        }
     </style>
 
     <header class="div_top">
@@ -183,38 +192,71 @@
         <div class="div_left"></div>
         <main class="div_middle">
             <style>
-                .apps {
-                    background-color: #464646;
-                    width: 100%;
-                    color: #ffffff;
-                    border-radius: 15px;
-                    padding: 20px;
-                    box-sizing: border-box;
-                    font-size: 18px;
-                    line-height: 1.6;
-                }
+                .apps { width: 100%; color: #ffffff; font-size: 18px; line-height: 1.6; }
+                .apps .intro, .apps li { background-color: #464646; border-radius: 15px; box-sizing: border-box; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+                .apps .intro { padding: 20px; }
                 .apps h1 { font-size: 28px; margin: 0 0 14px 0; color: #ffffff; }
-                .apps p { margin: 0 0 14px 0; }
-                .apps ul { margin: 0; padding-left: 2em; list-style: none; }
-                .apps li { margin: 8px 0; }
-                .apps a { color: #f31010; font-weight: bold; text-decoration: none; }
-                .apps a:hover { color: #f31010; }
+                .apps p { margin: 0; }
+                .apps ul {
+                    --col-gap: clamp(10px, 2vw, 24px);
+                    display: flex; flex-wrap: wrap; justify-content: center;
+                    gap: var(--col-gap); margin: 24px 0 0 0; padding: 0; list-style: none;
+                }
+                .apps li { width: calc((100% - 2 * var(--col-gap)) / 3); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 12px 18px 12px; }
+                .apps li a { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; color: #ffffff; font-size: clamp(15px, 2.2vw, 23px); font-weight: bold; text-decoration: none; }
+                .apps li img { width: 100%; max-width: 152px; height: auto; transition: transform 0.2s; }
+                .apps li a:hover img, .apps li a:focus-visible img { transform: translateY(-4px) scale(1.05); }
+                .apps li a:hover .name, .apps li a:focus-visible .name { color: #f31010; }
                 .apps .soon {
                     display: inline-block; background-color: #7a7a7a; color: #ffffff;
-                    font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
-                    padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+                    font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
+                    padding: 1px 8px; border-radius: 999px; margin-top: 6px;
                 }
+                @media (max-width: 600px) { .apps .intro { padding: 20px 14px; } .apps ul { margin-top: 14px; } .apps li { padding: 14px 6px 12px 6px; } .apps li a { gap: 8px; font-size: 14px; } .apps .soon { font-size: 9px; padding: 1px 5px; white-space: nowrap; } }
+                @media (max-width: 360px) { .apps li { padding-left: 3px; padding-right: 3px; } .apps li a { font-size: 12px; } .apps .soon { font-size: 8px; letter-spacing: 0; } }
             </style>
 
             <div class="apps">
-                <h1>Apps</h1>
-                <p>Feature-rich tools for video, audio, and images - built by weaving open-source libraries together with my own code and interface design.</p>
+                <div class="intro">
+                    <h1>Apps</h1>
+                    <p>Feature-rich tools for video, audio, and images - built by weaving open-source libraries together with campanile Labs' code and interface design.</p>
+                </div>
                 <ul>
-                    <li><a href="/apps/playfulVeo.html">playful Veo</a> - real-time video-filter playground <span class="soon">Coming soon</span></li>
-                    <li><a href="/apps/revid.html">reVid</a> - video editing <span class="soon">Coming soon</span></li>
-                    <li><a href="/apps/sonidodiseno.html">sonido Diseno</a> - sound design <span class="soon">Coming soon</span></li>
-                    <li><a href="/apps/audioforma.html">Audioforma</a> - audio <span class="soon">Coming soon</span></li>
-                    <li><a href="/apps/imagen.html">Imagen</a> - image <span class="soon">Coming soon</span></li>
+                    <li>
+                        <a href="/apps/playfulVeo.html">
+                            <img src="/img/apps/playfulVeo/playfulveo.png" alt="" width="128" height="128">
+                            <span class="name">playful Veo</span>
+                        </a>
+                        <span class="soon">Coming soon</span>
+                    </li>
+                    <li>
+                        <a href="/apps/revid.html">
+                            <img src="/img/apps/revid.svg" alt="" width="128" height="128">
+                            <span class="name">reVid</span>
+                        </a>
+                        <span class="soon">Coming soon</span>
+                    </li>
+                    <li>
+                        <a href="/apps/sonidodiseno.html">
+                            <img src="/img/apps/sonidoDiseno/sonidodiseno.png" alt="" width="128" height="128">
+                            <span class="name">sonido Diseno</span>
+                        </a>
+                        <span class="soon">Coming soon</span>
+                    </li>
+                    <li>
+                        <a href="/apps/audioforma.html">
+                            <img src="/img/apps/Audioforma/audioforma.png" alt="" width="128" height="128">
+                            <span class="name">Audioforma</span>
+                        </a>
+                        <span class="soon">Coming soon</span>
+                    </li>
+                    <li>
+                        <a href="/apps/imagen.html">
+                            <img src="/img/apps/imagen.svg" alt="" width="128" height="128">
+                            <span class="name">Imagen</span>
+                        </a>
+                        <span class="soon">Coming soon</span>
+                    </li>
                 </ul>
             </div>
         </main>

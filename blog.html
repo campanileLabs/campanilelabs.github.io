@@ -153,6 +153,15 @@
         .div_top_menu li .dropdown li a:hover {
             background-color: rgba(255, 255, 255, 0.2);
         }
+        @media (max-width: 600px) {
+            .div_top { flex-direction: column; gap: 10px; margin: 20px 0 40px 0; padding: 12px 8px; }
+            .div_top_brand { padding-left: 0; gap: 10px; font-size: 18px; }
+            .div_top_logo { position: static; transform: none; width: 45px; height: 60px; }
+            .div_top_menu { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .div_top_menu li { font-size: 14px; }
+            .div_top_menu li a { padding: 6px 8px; }
+            .div_top_menu li .dropdown li { font-size: 14px; }
+        }
     </style>
 
     <header class="div_top">

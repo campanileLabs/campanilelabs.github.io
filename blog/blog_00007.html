@@ -153,6 +153,15 @@
         .div_top_menu li .dropdown li a:hover {
             background-color: rgba(255, 255, 255, 0.2);
         }
+        @media (max-width: 600px) {
+            .div_top { flex-direction: column; gap: 10px; margin: 20px 0 40px 0; padding: 12px 8px; }
+            .div_top_brand { padding-left: 0; gap: 10px; font-size: 18px; }
+            .div_top_logo { position: static; transform: none; width: 45px; height: 60px; }
+            .div_top_menu { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .div_top_menu li { font-size: 14px; }
+            .div_top_menu li a { padding: 6px 8px; }
+            .div_top_menu li .dropdown li { font-size: 14px; }
+        }
     </style>
 
     <header class="div_top">
@@ -229,6 +238,12 @@
                 .blog_pager .row .slot { flex: 1; }
                 .blog_pager .row .slot.right { text-align: right; }
                 .blog_pager .row .slot.center { text-align: center; flex: 0 0 auto; }
+                @media (max-width: 600px) {
+                    .div_middle { min-width: 0; }
+                    .blog_pager { padding: 12px 8px; }
+                    .blog_pager .row { gap: 6px; }
+                    .blog_pager .row a { display: inline-block; padding: 8px; font-size: 12px; white-space: normal; }
+                }
             </style>
 
             <div class="blogpost">

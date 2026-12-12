@@ -151,6 +151,15 @@
         .div_top_menu li .dropdown li a:hover {
             background-color: rgba(255, 255, 255, 0.2);
         }
+        @media (max-width: 600px) {
+            .div_top { flex-direction: column; gap: 10px; margin: 20px 0 40px 0; padding: 12px 8px; }
+            .div_top_brand { padding-left: 0; gap: 10px; font-size: 18px; }
+            .div_top_logo { position: static; transform: none; width: 45px; height: 60px; }
+            .div_top_menu { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .div_top_menu li { font-size: 14px; }
+            .div_top_menu li a { padding: 6px 8px; }
+            .div_top_menu li .dropdown li { font-size: 14px; }
+        }
     </style>
 
     <header class="div_top">
@@ -184,30 +193,64 @@
                 .apppage {
                     background-color: #464646;
                     width: 100%;
+                    max-width: 392px;
+                    margin: 0 auto;
                     color: #ffffff;
                     border-radius: 15px;
-                    padding: 20px;
+                    padding: 16px;
                     box-sizing: border-box;
                     font-size: 18px;
                     line-height: 1.6;
                 }
-                .apppage h1 { font-size: 28px; margin: 0 0 14px 0; color: #ffffff; }
-                .apppage p { margin: 0 0 14px 0; }
-                .apppage .soon {
-                    display: inline-block; background-color: #7a7a7a; color: #ffffff;
-                    font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
-                    padding: 3px 10px; border-radius: 999px;
-                }
-                .apppage a { color: #ffffff; font-weight: bold; }
-                .apppage a:hover { color: #f31010; }
+                .apppage .launch { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 10px auto; border-radius: 10px; }
+                .apppage h1 { font-size: 28px; margin: 0; color: #ffffff; text-align: center; }
+                .appdesc { color: #ffffff; font-size: 18px; line-height: 1.6; margin: 24px 0 0 0; padding: 0; }
+                .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+                .shots figure { margin: 0; }
+                .shots img { display: block; width: 100%; height: auto; border-radius: 10px; }
+                .demo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-top: 24px; border-radius: 10px; background-color: #000000; }
+                .credit { color: #ffffff; font-size: 13px; line-height: 1.5; text-align: center; margin: 8px 0 0 0; }
+                .credit a { color: #ffffff; }
+                .credit a:hover { color: #f31010; }
+                @media (max-width: 600px) { .shots { gap: 8px; } .shots img { border-radius: 6px; } .shots .credit { font-size: 11px; margin-top: 4px; } }
             </style>
 
             <div class="apppage">
+                <img class="launch" src="/img/apps/playfulVeo/playfulveo-launchscreen-cropped.png" alt="playful Veo launch screen with theatre masks and an Open Video File button" width="720" height="900">
                 <h1>playful Veo</h1>
-                <p>A real-time video-filter playground. Drop a clip and throw a stack of live filters at it - mosaic, hex heat-map, chromatic glitch, halftone, shuffled tiles, edge trace - then pull the frames you like.</p>
-                <p><span class="soon">Coming soon</span></p>
-                <p><a href="/apps.html">&larr; All apps</a></p>
             </div>
+
+            <p class="appdesc">A real-time vfx playground. Open a clip and throw a live filters at it - mosaic, hex heat-map, chromatic glitch, halftone, shuffled tiles, edge trace - and enjoy the videos you love watching in a different style</p>
+
+            <div class="shots">
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-2.png" alt="playful Veo playing a video with a square mosaic / pixel-grid filter applied to the frame" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-3.png" alt="playful Veo frame rendered as a fiery hexagonal heat-map grid" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-4.png" alt="playful Veo frame with a chromatic-aberration VHS glitch filter" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-5.png" alt="playful Veo frame rendered as a blue halftone dot-matrix, a face emerging from the dots" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-6.png" alt="playful Veo frame broken into offset shuffled tiles" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+                <figure>
+                    <img src="/img/apps/playfulVeo/playful-veo-screenshot-7.png" alt="playful Veo frame rendered as glowing neon edge-detection outlines over a dark cityscape" width="1419" height="1101" loading="lazy">
+                    <figcaption class="credit">Video: Poet Anderson | The Dream Walker</figcaption>
+                </figure>
+            </div>
+
+            <iframe class="demo" src="https://www.youtube-nocookie.com/embed/0wqgTXNqN3I" title="Coffee Run on playful Veo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p class="credit">Video: <a href="https://studio.blender.org/films/coffee-run/">Coffee Run</a> &copy; Blender Foundation | studio.blender.org, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Shown playing in playful Veo.</p>
         </main>
         <div class="div_right"></div>
     </div>
