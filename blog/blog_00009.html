@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WBLGCJ85');</script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NMR75RR9');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Smooth window resizing in nanogui on Metal and Vulkan - campanile Labs</title>
+    <meta name="description" content="With some magic of artificial intelligence, I managed to make nanogui for Metal and Vulkan have smooth interaction and smooth window resizing, as well as...">
+    <meta name="keywords" content="campanile Labs, nanogui metal vulkan, Edsel Malasig">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://www.campanilelabs.com/blog/blog_00009.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="campanile Labs">
+    <meta property="og:title" content="Smooth window resizing in nanogui on Metal and Vulkan - campanile Labs">
+    <meta property="og:description" content="With some magic of artificial intelligence, I managed to make nanogui for Metal and Vulkan have smooth interaction and smooth window resizing, as well as...">
+    <meta property="og:url" content="https://www.campanilelabs.com/blog/blog_00009.html">
+    <meta property="og:image" content="https://www.campanilelabs.com/media/nanogui_vk_mtl_smooth_interaction.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smooth window resizing in nanogui on Metal and Vulkan - campanile Labs">
+    <meta name="twitter:description" content="With some magic of artificial intelligence, I managed to make nanogui for Metal and Vulkan have smooth interaction and smooth window resizing, as well as...">
+    <meta name="twitter:image" content="https://www.campanilelabs.com/media/nanogui_vk_mtl_smooth_interaction.jpg">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Smooth window resizing in nanogui on Metal and Vulkan","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"Edsel Malasig"},"publisher":{"@type":"Organization","name":"campanile Labs"},"mainEntityOfPage":"https://www.campanilelabs.com/blog/blog_00009.html","image":"https://www.campanilelabs.com/media/nanogui_vk_mtl_smooth_interaction.jpg"}
+    </script>
+    <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #C3BDB1; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    button { text-shadow: inherit; }
+    .about .brand-white, .contact .brand-white, .home-nav .brand-bg { text-shadow: none; }
+    .div_container {
+        display: grid;
+        grid-template-columns: clamp(0px, 15%, 200px) 1fr clamp(0px, 15%, 200px);
+        width: 100%;
+        min-height: 55vh;
+    }
+    .div_left, .div_right { width: 100%; }
+    .div_middle { width: 100%; }
+    h1 { font-size: 28px; color: #ffffff; }
+    @media (max-width: 600px) {
+        body { margin: 10px; }
+        .div_container { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBLGCJ85"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMR75RR9"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <style>
+        .div_top {
+            text-shadow: 0 2px 3px rgba(0,0,0,0.7), 0 4px 10px rgba(0,0,0,0.45);
+            color: white;
+            background-color: #f31010;
+            margin: 50px 0 100px 0;
+            padding: 10px 40px;
+            font-size: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 16px 36px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .div_top_brand {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            padding-left: 160px;
+        }
+        .div_top_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+            position: absolute;
+            left: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 93.5px;
+            height: 125px;
+            pointer-events: none;
+        }
+        .div_top_menu {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            background: none;
+            box-shadow: none;
+        }
+        .div_top_menu li {
+            background: none;
+            margin: 0;
+            padding: 0;
+            box-shadow: none;
+            border-radius: 0;
+            font-size: 16px;
+            position: relative;
+        }
+        .div_top_menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            display: block;
+        }
+        .div_top_menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dropdown */
+        .div_top_menu li .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #c20d0d;
+            border-radius: 8px;
+            min-width: 160px;
+            list-style: none;
+            margin: 0;
+            padding: 6px 0;
+            z-index: 100;
+        }
+        .div_top_menu li:hover .dropdown {
+            display: block;
+        }
+        .div_top_menu li .dropdown li {
+            font-size: 15px;
+            width: 100%;
+        }
+        .div_top_menu li .dropdown li a {
+            border-radius: 0;
+            padding: 8px 16px;
+            white-space: nowrap;
+        }
+        .div_top_menu li .dropdown li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        @media (max-width: 600px) {
+            .div_top { flex-direction: column; gap: 10px; margin: 20px 0 40px 0; padding: 12px 8px; }
+            .div_top_brand { padding-left: 0; gap: 10px; font-size: 18px; }
+            .div_top_logo { position: static; transform: none; width: 45px; height: 60px; }
+            .div_top_menu { flex-wrap: wrap; justify-content: center; gap: 4px; }
+            .div_top_menu li { font-size: 14px; }
+            .div_top_menu li a { padding: 6px 8px; }
+            .div_top_menu li .dropdown li { font-size: 14px; }
+        }
+    </style>
+
+    <header class="div_top">
+        <a href="/" class="div_top_brand">
+            <img src="/img/topbar_campanileLabs_wb.png" alt="campanile Labs" class="div_top_logo">
+            campanile Labs
+        </a>
+        <nav>
+        <ul class="div_top_menu">
+            <li>
+                <a href="/apps.html">Apps</a>
+                <ul class="dropdown">
+                    <li><a href="/apps/audioforma.html">Audioforma</a></li>
+                    <li><a href="/apps/sonidodiseno.html">sonido Diseno</a></li>
+                    <li><a href="/apps/imagen.html">Imagen</a></li>
+                    <li><a href="/apps/playfulVeo.html">playful Veo</a></li>
+                    <li><a href="/apps/revid.html">reVid</a></li>
+                </ul>
+            </li>
+            <li><a href="/oss.html">Opensource</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/about.html">About</a></li>
+        </ul>
+        </nav>
+    </header>
+
+    <div class="div_container">
+        <div class="div_left"></div>
+        <main class="div_middle">
+            <style>
+                .blogpost { width: 100%; box-sizing: border-box; }
+                .blogpost .post_card {
+                    background-color: #7a7a7a; box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 16px 36px rgba(0,0,0,0.4); color: #ffffff; border-radius: 15px;
+                    padding: 20px; box-sizing: border-box;                }
+                .blogpost .tag {
+                    display: inline-block; background-color: #f31010; color: #ffffff; font-weight: bold;
+                    font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+                    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+                }
+                .blogpost .head {
+                    display: flex; align-items: baseline; justify-content: space-between;
+                    flex-wrap: wrap; gap: 8px; margin-bottom: 6px;
+                }
+                .blogpost h2 { font-size: 22px; margin: 0; color: #ffffff; }
+                .blogpost .date { font-size: 14px; color: #ffffff; white-space: nowrap; }
+                .blogpost p { font-size: 16px; line-height: 1.6; margin: 0 0 14px 0; color: #ffffff; }
+                .blogpost h3 { font-size: 18px; margin: 22px 0 10px 0; color: #ffffff; }
+                .blogpost .media {
+                    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px;
+                    overflow: hidden; margin-bottom: 6px; background-color: #999999;
+                }
+                .blogpost .media iframe {
+                    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+                }
+                .blogpost .media:has(img) {
+                    aspect-ratio: auto; overflow: visible; background-color: transparent;
+                }
+                .blogpost .media img {
+                    display: block; width: 100%; height: auto; border-radius: 10px;
+                }
+                .blogpost .caption { display: block; font-size: 13px; color: #ffffff; font-style: italic; text-align: center; margin: 6px 0 18px 0; }
+
+                /* pager is its own block, decoupled from the post card */
+                .blog_pager {
+                    width: 100%; box-sizing: border-box;
+                    background-color: #7a7a7a; box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 16px 36px rgba(0,0,0,0.4); color: #ffffff;
+                    border-radius: 15px; padding: 14px 16px; margin-top: 14px;
+                }
+                .blog_pager .row {
+                    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+                }
+                .blog_pager .row a {
+                    background-color: #f31010; color: #ffffff; font-weight: bold; text-decoration: none;
+                    padding: 10px 16px; border-radius: 10px; font-size: 14px; white-space: nowrap;
+                }
+                .blog_pager .row a:hover { background-color: #c20d0d; }
+                .blog_pager .row a.allposts { background-color: #7a7a7a; }
+                .blog_pager .row .slot { flex: 1; }
+                .blog_pager .row .slot.right { text-align: right; }
+                .blog_pager .row .slot.center { text-align: center; flex: 0 0 auto; }
+                @media (max-width: 600px) {
+                    .div_middle { min-width: 0; }
+                    .blog_pager { padding: 12px 8px; }
+                    .blog_pager .row { gap: 6px; }
+                    .blog_pager .row a { display: inline-block; padding: 8px; font-size: 12px; white-space: normal; }
+                }
+            </style>
+
+            <div class="blogpost">
+                <article class="post_card">
+                    <span class="tag">nanogui metal vulkan</span>
+                    <div class="head">
+                        <h2>Smooth window resizing in nanogui on Metal and Vulkan</h2>
+                        <span class="date">December 13, 2026</span>
+                    </div>
+
+                    <div class="media">
+                        <video src="/media/nanogui_vk_mtl_smooth_interaction.mp4" poster="/media/nanogui_vk_mtl_smooth_interaction.jpg" autoplay muted loop playsinline controls preload="metadata" style="display:block;width:100%;height:100%;object-fit:contain;background-color:#000000"></video>
+                    </div>
+                    <p>With some magic of artificial intelligence, I managed to make nanogui for Metal and Vulkan have smooth interaction and smooth window resizing, as well as out-of-window dragging of pop-out modals. It is on the <a href="https://github.com/campanileLabs" style="color:#ffffff;text-decoration:underline">labs GitHub page</a>.</p>
+                </article>
+            </div>
+
+            <div class="blog_pager">
+                <nav class="row">
+                    <span class="slot">&nbsp;</span>
+                    <span class="slot center"><a href="/blog.html" class="allposts">All Posts</a></span>
+                    <span class="slot right"><a href="/blog/blog_00008.html">Older Post &rarr;</a></span>
+                </nav>
+            </div>
+        </main>
+        <div class="div_right"></div>
+    </div>
+
+    <style>
+        body { display: flex; flex-direction: column; min-height: calc(100vh - 40px); }
+        @media (max-width: 600px) { body { min-height: calc(100vh - 20px); } }
+        .div_bottom_spacer { flex: 1 0 100px; }
+        .div_bottom {
+            text-shadow: 0 2px 3px rgba(0,0,0,0.7), 0 4px 10px rgba(0,0,0,0.45);
+            color: white;
+            font-weight: bold;
+            background-color: #bd3417;
+            margin: 0 0 50px 0;
+            padding: 10px 40px;
+            font-size: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 16px 36px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+        .div_bottom_brand {
+            color: white;
+            font-weight: bold;
+            order: 1;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            padding-right: 160px;
+        }
+        .div_bottom_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+            position: absolute;
+            right: 100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 93.5px;
+            height: 125px;
+            pointer-events: none;
+        }
+    </style>
+
+    <div class="div_bottom_spacer"></div>
+    <footer class="div_bottom">
+        <span class="div_bottom_brand">
+            campanile Labs
+            <img src="/img/topbar_campanileLabs_wb.png" alt="campanile Labs" class="div_bottom_logo">
+        </span>
+    </footer>
+</body>
+</html>
