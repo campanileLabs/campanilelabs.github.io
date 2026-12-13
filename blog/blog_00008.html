@@ -38,7 +38,9 @@
     {"@context":"https://schema.org","@type":"BlogPosting","headline":"libRocket - The HTML/CSS User Interface Library for metal and vulkan","datePublished":"2026-09-28","dateModified":"2026-09-28","author":{"@type":"Person","name":"Edsel Malasig"},"publisher":{"@type":"Organization","name":"campanile Labs"},"mainEntityOfPage":"https://www.campanilelabs.com/blog/blog_00008.html","image":"https://img.youtube.com/vi/fMWhQ3gZUd4/maxresdefault.jpg","video":[{"@type":"VideoObject","name":"Interactive UI components in libRocket","description":"interactive UI components built with libRocket","thumbnailUrl":"https://img.youtube.com/vi/fMWhQ3gZUd4/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/fMWhQ3gZUd4","uploadDate":"2026-09-28"},{"@type":"VideoObject","name":"A game-project mockup built with libRocket","description":"a game project mockup built with libRocket","thumbnailUrl":"https://img.youtube.com/vi/I25xH0StjOQ/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/I25xH0StjOQ","uploadDate":"2026-09-28"},{"@type":"VideoObject","name":"This month's app ported to a libRocket mockup","description":"this month's app ported to a libRocket mockup","thumbnailUrl":"https://img.youtube.com/vi/EsKDLVJpRk0/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/EsKDLVJpRk0","uploadDate":"2026-09-28"}]}
     </script>
     <style>
-    body { font-family: Arial, sans-serif; margin: 20px; background-color: #0c0b06; color: #ffffff; }
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #C3BDB1; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    button { text-shadow: inherit; }
+    .about .brand-white, .contact .brand-white, .home-nav .brand-bg { text-shadow: none; }
     .div_container {
         display: grid;
         grid-template-columns: clamp(0px, 15%, 200px) 1fr clamp(0px, 15%, 200px);
@@ -70,7 +72,7 @@
             padding: 10px 40px;
             font-size: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -85,6 +87,7 @@
             padding-left: 160px;
         }
         .div_top_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
             position: absolute;
             left: 100px;
             top: 50%;
@@ -194,9 +197,8 @@
             <style>
                 .blogpost { width: 100%; box-sizing: border-box; }
                 .blogpost .post_card {
-                    background-color: #464646; color: #ffffff; border-radius: 15px;
-                    padding: 20px; box-sizing: border-box; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-                }
+                    background-color: #7a7a7a; box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24); color: #ffffff; border-radius: 15px;
+                    padding: 20px; box-sizing: border-box;                }
                 .blogpost .tag {
                     display: inline-block; background-color: #f31010; color: #ffffff; font-weight: bold;
                     font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
@@ -228,9 +230,8 @@
                 /* pager is its own block, decoupled from the post card */
                 .blog_pager {
                     width: 100%; box-sizing: border-box;
-                    background-color: #464646; color: #ffffff;
+                    background-color: #7a7a7a; box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24); color: #ffffff;
                     border-radius: 15px; padding: 14px 16px; margin-top: 14px;
-                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
                 }
                 .blog_pager .row {
                     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -318,7 +319,7 @@
             padding: 10px 40px;
             font-size: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -334,6 +335,7 @@
             padding-right: 160px;
         }
         .div_bottom_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
             position: absolute;
             right: 100px;
             top: 50%;

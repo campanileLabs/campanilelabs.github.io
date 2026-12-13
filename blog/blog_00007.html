@@ -38,7 +38,9 @@
     {"@context":"https://schema.org","@type":"BlogPosting","headline":"Impressed and at the same time disappointed with nanogui on GLFW","datePublished":"2026-09-22","dateModified":"2026-09-22","author":{"@type":"Person","name":"Edsel Malasig"},"publisher":{"@type":"Organization","name":"campanile Labs"},"image":"https://img.youtube.com/vi/lvnDDdLCyJY/maxresdefault.jpg","mainEntityOfPage":"https://www.campanilelabs.com/blog/blog_00007.html","video":[{"@type":"VideoObject","name":"Minor screen tearing on Metal backend, nanogui over GLFW3","description":"Minor screen tearing on the Metal backend, nanogui over GLFW3.","thumbnailUrl":"https://img.youtube.com/vi/lvnDDdLCyJY/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/lvnDDdLCyJY","uploadDate":"2026-09-22"},{"@type":"VideoObject","name":"Major screen tearing on Vulkan backend, nanogui over GLFW3","description":"Major screen tearing on the Vulkan backend, nanogui over GLFW3.","thumbnailUrl":"https://img.youtube.com/vi/2lbv-ArB8nA/maxresdefault.jpg","embedUrl":"https://www.youtube.com/embed/2lbv-ArB8nA","uploadDate":"2026-09-22"}]}
     </script>
     <style>
-    body { font-family: Arial, sans-serif; margin: 20px; background-color: #0c0b06; color: #ffffff; }
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #C3BDB1; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    button { text-shadow: inherit; }
+    .about .brand-white, .contact .brand-white, .home-nav .brand-bg { text-shadow: none; }
     .div_container {
         display: grid;
         grid-template-columns: clamp(0px, 15%, 200px) 1fr clamp(0px, 15%, 200px);
@@ -70,7 +72,7 @@
             padding: 10px 40px;
             font-size: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -85,6 +87,7 @@
             padding-left: 160px;
         }
         .div_top_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
             position: absolute;
             left: 100px;
             top: 50%;
@@ -194,9 +197,8 @@
             <style>
                 .blogpost { width: 100%; box-sizing: border-box; }
                 .blogpost .post_card {
-                    background-color: #464646; color: #ffffff; border-radius: 15px;
-                    padding: 20px; box-sizing: border-box; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-                }
+                    background-color: #7a7a7a; box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24); color: #ffffff; border-radius: 15px;
+                    padding: 20px; box-sizing: border-box;                }
                 .blogpost .tag {
                     display: inline-block; background-color: #f31010; color: #ffffff; font-weight: bold;
                     font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
@@ -222,9 +224,8 @@
                 /* pager is its own block, decoupled from the post card */
                 .blog_pager {
                     width: 100%; box-sizing: border-box;
-                    background-color: #464646; color: #ffffff;
+                    background-color: #7a7a7a; box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24); color: #ffffff;
                     border-radius: 15px; padding: 14px 16px; margin-top: 14px;
-                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
                 }
                 .blog_pager .row {
                     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -301,7 +302,7 @@
             padding: 10px 40px;
             font-size: 20px;
             border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 12px 28px rgba(0,0,0,0.24);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -317,6 +318,7 @@
             padding-right: 160px;
         }
         .div_bottom_logo {
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
             position: absolute;
             right: 100px;
             top: 50%;
